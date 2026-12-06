@@ -50,5 +50,5 @@ services:
       # Optional, if Pi-hole should get some more processing time
       - SYS_NICE
     tmpfs:
-      - /var/log/pihole
+      - /var/log/pihole:size=512m
     restart: unless-stopped
