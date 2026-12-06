@@ -202,3 +202,5 @@ bit.ly
 ow.ly
 tinyurl.com
 s.shopify.com
+sponsored-ads.amazon.com
+static.cloudflareinsights.com
