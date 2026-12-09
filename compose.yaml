@@ -28,8 +28,8 @@ services:
       FTLCONF_webserver_api_password: '[password]'
       # If using Docker's default `bridge` network setting the dns listening mode should be set to 'ALL'
       FTLCONF_dns_listeningMode: 'ALL'
-      FTLCONF_webserver_api_max_sessions: '64'
-      FTLCONF_webserver_session_timeout: '300'     # seconds; abandoned sessions expire after 5 min instead of 30
+      FTLCONF_webserver_api_max_sessions: '128'
+      FTLCONF_webserver_session_timeout: '1800'     # seconds; abandoned sessions expire after 5 min instead of 30
       FTLCONF_database_DBinterval: '5'      # minutes between writes (default 1)
       FTLCONF_database_maxDBdays: '30'      # keep 30 days of history (default 91)
       FTLCONF_dns_rateLimit_count: '5000'      # queries allowed per client per interval (0 = no limit)
