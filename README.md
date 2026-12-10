@@ -19,7 +19,7 @@
 
 ### Remove database, recreate container
 
-```
+```bash
 sudo docker compose down
 sudo rm ./etc-pihole/pihole-FTL.db
 sudo docker compose up -d
