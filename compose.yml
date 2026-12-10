@@ -2,6 +2,7 @@
 services:
   pihole:
     container_name: pihole
+    hostname: jackr-pihole
     image: pihole/pihole:2026.11.0
     ports:
       # DNS Ports
