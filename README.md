@@ -1,9 +1,9 @@
-# network-config
+# pihole-config
 * PiHole Allowlists and other configurations
 
 |Device name|Device|OS|Date deployed|Deployed?|
 |:--------:|:--------:|:-----:|:-----:|:-----:|
-|PiHole-Local|[Raspberry Pi 5 8 GB](https://www.raspberrypi.com/products/raspberry-pi-5/?variant=raspberry-pi-5-8gb)|Ubuntu 26.04 LTS|12/6/2026|&#x2611;|
+|pihole-Local|[Raspberry Pi 5 8 GB](https://www.raspberrypi.com/products/raspberry-pi-5/?variant=raspberry-pi-5-8gb)|Ubuntu 26.04 LTS|12/6/2026|&#x2611;|
 
 
 ## Lists used
@@ -14,3 +14,16 @@
 |Small OSID|OSID|[Link](https://small.oisd.nl)|&#9746;|
 |Allowlist|jackrschumacher & [anudeepND](https://raw.githubusercontent.com/anudeepND/whitelist/refs/heads/master/domains/whitelist.txt)|[Link](https://raw.githubusercontent.com/jackrschumacher/network-config/refs/heads/main/whitelist/whitelist.txt)|&#x2611;|
 |Light|jackr|[link](https://raw.githubusercontent.com/jackrschumacher/network-config/refs/heads/main/blocklist/light.txt)|&#x2611;|
+
+## pihole-config
+
+### Remove database, recreate container
+
+```
+sudo docker compose down
+sudo rm ./etc-pihole/pihole-FTL.db
+sudo docker compose up -d
+```
+
+
+

@@ -21,6 +21,9 @@ services:
       #- "100.69.68.7:53:53/udp"
       - "8080:80/tcp"
       - "8443:443/tcp"
+    dns:
+      - 127.0.0.1
+      - 1.1.1.1
     environment:
       # Set the appropriate timezone for your location (https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), e.g:
       TZ: 'America/Chicago'
@@ -29,9 +32,9 @@ services:
       # If using Docker's default `bridge` network setting the dns listening mode should be set to 'ALL'
       FTLCONF_dns_listeningMode: 'ALL'
       FTLCONF_webserver_api_max_sessions: '128'
-      FTLCONF_webserver_session_timeout: '1800'     # seconds; abandoned sessions expire after 5 min instead of 30
-      FTLCONF_database_DBinterval: '5'      # minutes between writes (default 1)
-      FTLCONF_database_maxDBdays: '30'      # keep 30 days of history (default 91)
+      FTLCONF_webserver_session_timeout: '1800'     # seconds; abandoned sessions expire after 30 minutes
+      FTLCONF_database_DBinterval: '1'      # 1 minutes between writes (default 1)
+      FTLCONF_database_maxDBdays: '91'      # keep 91 days of history (default 91)
       FTLCONF_dns_rateLimit_count: '5000'      # queries allowed per client per interval (0 = no limit)
       FTLCONF_dns_rateLimit_interval: '60'     # interval in seconds
       FTLCONF_misc_privacylevel: '1' # Set default privacy level to 1
@@ -49,6 +52,4 @@ services:
       - SYS_TIME
       # Optional, if Pi-hole should get some more processing time
       - SYS_NICE
-    tmpfs:
-      - /var/log/pihole:size=512m
     restart: unless-stopped
