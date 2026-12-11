@@ -15,7 +15,7 @@
 |Allowlist|jackrschumacher & [anudeepND](https://raw.githubusercontent.com/anudeepND/whitelist/refs/heads/master/domains/whitelist.txt)|[Link](https://github.com/jackrschumacher/network-config/blob/main/Pi-hole/whitelist/whitelist.txt)|&#x2611;|
 |Light|jackr|[Link](https://raw.githubusercontent.com/jackrschumacher/network-config/refs/heads/main/Pi-hole/blocklist/light.txt)|&#x2611;|
 
-## Resources
+## Pi-Hole Resources
 
 ### Remove database, recreate container
 
@@ -29,5 +29,11 @@ sudo docker compose up -d
 
 ```bash
 sudo docker exec pihole pihole -g
+```
+
+### Speedtest Tracker
+
+```bash
+echo "base64:$(openssl rand -base64 32)"
 ```
 
