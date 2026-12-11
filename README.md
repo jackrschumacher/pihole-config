@@ -15,7 +15,7 @@
 |Allowlist|jackrschumacher & [anudeepND](https://raw.githubusercontent.com/anudeepND/whitelist/refs/heads/master/domains/whitelist.txt)|[Link](https://raw.githubusercontent.com/jackrschumacher/network-config/refs/heads/main/whitelist/whitelist.txt)|&#x2611;|
 |Light|jackr|[link](https://raw.githubusercontent.com/jackrschumacher/network-config/refs/heads/main/blocklist/light.txt)|&#x2611;|
 
-## pihole-config
+## Resources
 
 ### Remove database, recreate container
 
