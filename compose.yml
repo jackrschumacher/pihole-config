@@ -33,7 +33,7 @@ services:
       FTLCONF_webserver_api_password: '[password]'
       # If using Docker's default `bridge` network setting the dns listening mode should be set to 'ALL'
       FTLCONF_dns_listeningMode: 'ALL'
-      FTLCONF_dns_upstreams: '172.30.0.3#53'
+      FTLCONF_dns_upstreams: '172.30.0.2#53'
       FTLCONF_webserver_api_max_sessions: '128'
       FTLCONF_webserver_session_timeout: '1800'     # seconds; abandoned sessions expire after 30 minutes
       FTLCONF_database_DBinterval: '1'      # 1 minutes between writes (default 1)
@@ -57,16 +57,17 @@ services:
       - SYS_NICE
     networks:
       dnsnet:
-        ipv4_address: 172.30.0.2
+        ipv4_address: 172.30.0.3
     depends_on:
       - unbound
+    restart: unless-stopped
 
   unbound:
     container_name: unbound
-    image: klutchell/unbound:v1.26.3
+    image: klutchell/unbound:1.26.3
     networks:
       dnsnet:
-        ipv4_address: 172.30.0.3
+        ipv4_address: 172.30.0.2
     restart: unless-stopped
 
 networks:
