@@ -25,5 +25,9 @@ sudo rm ./etc-pihole/pihole-FTL.db
 sudo docker compose up -d
 ```
 
+### Update Gravity via terminal
 
+```bash
+sudo docker exec pihole pihole -g
+```
 
