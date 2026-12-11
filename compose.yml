@@ -25,6 +25,7 @@ services:
     dns:
       - 127.0.0.1
       - 1.1.1.1
+      - 8.8.8.8
     environment:
       # Set the appropriate timezone for your location (https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), e.g:
       TZ: 'America/Chicago'
@@ -32,6 +33,7 @@ services:
       FTLCONF_webserver_api_password: '[password]'
       # If using Docker's default `bridge` network setting the dns listening mode should be set to 'ALL'
       FTLCONF_dns_listeningMode: 'ALL'
+      FTLCONF_dns_upstreams: '172.30.0.3#53'
       FTLCONF_webserver_api_max_sessions: '128'
       FTLCONF_webserver_session_timeout: '1800'     # seconds; abandoned sessions expire after 30 minutes
       FTLCONF_database_DBinterval: '1'      # 1 minutes between writes (default 1)
@@ -53,4 +55,23 @@ services:
       - SYS_TIME
       # Optional, if Pi-hole should get some more processing time
       - SYS_NICE
+    networks:
+      dnsnet:
+        ipv4_address: 172.30.0.2
+    depends_on:
+      - unbound
+
+  unbound:
+    container_name: unbound
+    image: klutchell/unbound:v1.26.3
+    networks:
+      dnsnet:
+        ipv4_address: 172.30.0.3
     restart: unless-stopped
+
+networks:
+  dnsnet:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+  
