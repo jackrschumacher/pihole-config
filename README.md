@@ -33,6 +33,8 @@ sudo docker exec pihole pihole -g
 
 ### Speedtest Tracker
 
+#### Generate openSSL `APP_KEY`
+
 ```bash
 echo "base64:$(openssl rand -base64 32)"
 ```
